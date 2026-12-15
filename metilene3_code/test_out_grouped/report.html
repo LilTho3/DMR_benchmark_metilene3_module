@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metilene3 Report</title>
+    <style>
+        /* Optional: Style for the pop-up */
+        .popup {
+          display: none;
+          position: fixed;
+          top: 50%;
+          left: 50%;
+          height:50%;
+          width:50%;
+          transform: translate(-50%, -50%);
+          padding: 20px;
+          background-color: #fff;
+          box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+          z-index: 1000;
+          overflow-y: scroll !important;
+        }
+    </style>
+</head>
+<body>
+    <h2>Metilene<sup>3</sup> Report for demo_input.tsv</h2>
+
+    <h3>History</h3>
+    <div>Command: metilene3.py -i demo_input.tsv -o test_out_grouped -g demo_groups.tsv </div><br>
+    <div>Version: 3.1.2</div><br>
+    <div>Parameters: <br>input='demo_input.tsv', subset=None, groupinfo='demo_groups.tsv', output='test_out_grouped', rapidgzip=False, threads=1, seed=1, outputImputed=False, verbose=False, maxdist=300, minCpGs=10, minMethDiff=0.1, minDMR=5, anova=0.01, minNonNA=1, valley=0.7, minMethDiffHigh=0.5, clusteringRatio=0.5, minNSamples=6, minSumDMRs=100, automatic=True, visualization=False, annotation=None, refSeq=None, genesets=None, withSupervised=True, pandarallel=False, test=False, unsupervisedDMRs=None</div><br>
+    <div>Start time: Tue Dec 15 17:53:09 2026</div>
+    End time: Tue Dec 15 17:53:28 2026</div><br><br>
+
+    
+    <h3>Supervised</h3>
+    Number of supervised DMRs: 1</div><br>
+    <table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>#DMRs</th>
+      <th>Hypo</th>
+      <th>Int</th>
+      <th>Hyper</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>1</td>
+      <td>a,b,c</td>
+      <td></td>
+      <td>d,e</td>
+    </tr>
+  </tbody>
+</table><br><br>
+    
+    <div id="gsea_placeholder"></div>
+</body>
+
+<script>
+  // JavaScript functions to show and hide the pop-up
+  function showPopup(popupId) {
+      document.getElementById(popupId).style.display = 'block';
+  }
+  function hidePopup(popupId) {
+      document.getElementById(popupId).style.display = 'none';
+  }
+</script>
+    
+</html>

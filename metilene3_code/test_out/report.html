@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metilene3 Report</title>
+    <style>
+        /* Optional: Style for the pop-up */
+        .popup {
+          display: none;
+          position: fixed;
+          top: 50%;
+          left: 50%;
+          height:50%;
+          width:50%;
+          transform: translate(-50%, -50%);
+          padding: 20px;
+          background-color: #fff;
+          box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+          z-index: 1000;
+          overflow-y: scroll !important;
+        }
+    </style>
+</head>
+<body>
+    <h2>Metilene<sup>3</sup> Report for demo_input.tsv</h2>
+
+    <h3>History</h3>
+    <div>Command: metilene3.py -i demo_input.tsv -o test_out </div><br>
+    <div>Version: 3.1.2</div><br>
+    <div>Parameters: <br>input='demo_input.tsv', subset=None, groupinfo=1, output='test_out', rapidgzip=False, threads=1, seed=1, outputImputed=False, verbose=False, maxdist=300, minCpGs=10, minMethDiff=0.1, minDMR=5, anova=0.01, minNonNA=1, valley=0.7, minMethDiffHigh=0.25, clusteringRatio=0.5, minNSamples=6, minSumDMRs=1, automatic=True, visualization=False, annotation=None, refSeq=None, genesets=None, withSupervised=True, pandarallel=False, test=False, unsupervisedDMRs=None</div><br>
+    <div>Start time: Tue Dec 15 17:39:08 2026</div>
+    End time: Tue Dec 15 17:39:08 2026</div><br><br>
+
+    
+    <h3>Unsupervised</h3>
+    Number of unsupervised DMRs: 1</div><br>
+    No clusters found. </div><br>
+    <div>Types of DMRs:</div>
+    <table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>#DMRs</th>
+      <th>Hypo</th>
+      <th>Int</th>
+      <th>Hyper</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>1</td>
+      <td>0_s0,0_s1,0_s10,0_s11,0_s12,0_s13,0_s14,0_s15,0_s16,0_s17,1_s18,1_s19,1_s2,1_s20,1_s21,1_s22,1_s23,1_s24,1_s25,1_s26,2_s27,2_s28,2_s29,2_s3,2_s30,2_s31,2_s32,2_s33,2_s34,2_s35</td>
+      <td></td>
+      <td>3_s36,3_s37,3_s38,3_s39,3_s4,4_s40,4_s41,4_s42,4_s43,4_s44,4_s45,4_s46,4_s47,4_s48,4_s49,4_s5,4_s6,4_s7,4_s8,4_s9</td>
+    </tr>
+  </tbody>
+</table><br><br>
+    
+
+    
+    <div id="popupCluster" class="popup"><button onclick="hidePopup('popupCluster')">Close</button><br><p>Clusters of samples:</p><br></div><br><br>
+
+    
+    <div id="popupTree" class="popup"><button onclick="hidePopup('popupTree')">Close</button><br><p>PCA:</p><img src="./PCA.jpg" height="300"><br><br><p>Cluster tree:</p><img src="./DMTree.jpg" height="300"><br><br><p>Heatmap:</p><img src="./heatmap.jpg" height="300"></div><br><br>
+
+    <div id="gsea_placeholder"></div>
+
+</body>
+
+<script>
+  // JavaScript functions to show and hide the pop-up
+  function showPopup(popupId) {
+      document.getElementById(popupId).style.display = 'block';
+  }
+  function hidePopup(popupId) {
+      document.getElementById(popupId).style.display = 'none';
+  }
+</script>
+    
+</html>
