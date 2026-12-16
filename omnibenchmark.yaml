@@ -1,2 +1,2 @@
 entrypoints:
-  default: run_metilene3.R
+  default: run_metilene3.py
