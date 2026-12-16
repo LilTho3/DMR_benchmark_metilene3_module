@@ -48,7 +48,7 @@ def main():
         output_key = "methods.called_DMRs="
         outputs = []
         for omni_output in args.output: 
-        	if omni_output.startswith(output_key)]: 
+        	if omni_output.startswith(output_key): 
         		outputs.append(omni_output[len(output_key):]) 
         		#So if outputkey has 3 characters, file name format is ABC=truepath
         		#and we take from 4 onwards : 'ABC_truepath'[3:] is 'truepath'  
@@ -73,11 +73,11 @@ def main():
         #RUN METILENE
         #Script path defined relatived to the directory where the current script (__file__) is ran from.
         
-        script_path = (Path(__file__).resolve().parent/ "metilene3"/ "metilene.py")
+        script_path = (Path(__file__).resolve().parent/ "metilene3_code"/ "metilene3.py")
         subprocess.run([sys.executable, str(script_path),
                 "-g", metadata_file,
                  "-i", str(data_file),
-                 "-o", output_dir]
+                 "-o", output_dir],
                  check=True)
         
         #CALL SOMETHING TO POSTPROCESS THE METILENE OUTPUT DMRs.tsv AND SAVE IT UNDER THE RIGHT NAME
