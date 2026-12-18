@@ -24,7 +24,8 @@ def postprocess_metilene3(input_file, output_file):
     df = df.rename(columns={
         "length": "numC",
         "p-kwt": "p_value", 
-        "meandiff": "delta"
+        "meandiff": "delta",
+        "stop": "end"
     })
 
     # Parse the mean column
@@ -33,7 +34,7 @@ def postprocess_metilene3(input_file, output_file):
     df["mean_Meth2"] = df["mean_Meth2"].astype(float)
 
     # order output cols: chr, start, end, numC, mean_Meth1, mean_Meth2, delta, p_value
-    df = df[["chr", "start", "stop", "numC", "mean_Meth1", "mean_Meth2", "delta", "p_value"]]
+    df = df[["chr", "start", "end", "numC", "mean_Meth1", "mean_Meth2", "delta", "p_value"]]
 
     # Save as a BED file
     df.to_csv(
