@@ -94,8 +94,13 @@ def main():
         with data_file.open(encoding="utf-8") as handle:
             header = handle.readline().rstrip("\r\n").split("\t")
         samples = header[2:]
-        groups = list(re.sub(r"[0-9]+$", "", sample) for sample in samples) 
-        #strips the numbers at the end of the sample names to keep just the group 
+        print(f"Samples: {samples}")
+
+        # strip all numbers from sample names to keep just the group 
+        groups = [re.sub(r"[0-9]+", "", sample) for sample in samples] 
+        groups = [group.split(".")[0] if "." in group else group for group in groups]  # Remove any trailing .x, .y etc
+        print(f"Groups: {groups}")
+
         metadata_file = Path(output_dir, "groups.tsv")
         df = pd.DataFrame({"ID": samples,"Group": groups})
         df.to_csv(metadata_file, sep="\t", index=False)

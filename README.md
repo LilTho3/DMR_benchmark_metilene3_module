@@ -6,5 +6,10 @@ Entrypoint in `run_metilene3.py`.
 
 Debugging script:
 ```bash
-python3 run_metilene3.py --output_dir output --name home --output methods.called_DMRs=data/output_dmrs.bed --data data/cyberDMR_sim.tar.gz
+# quick: cyberDMR data
+python3 run_metilene3.py --output_dir output --name metilene3 --output methods.called_DMRs=data/cyberdmr_output_dmrs.bed --data data/cyberDMR_sim.tar.gz
+
+# slower: neurons data
+python3 run_metilene3.py --output_dir output --name metilene3 --output methods.called_DMRs=data/neurons_output_dmrs.bed --data data/neurons.tar.gz
+
 ```
