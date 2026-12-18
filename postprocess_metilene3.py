@@ -11,9 +11,9 @@ def postprocess_metilene3(input_file, output_file):
     df = df[["chr", "start", "stop", "meandiffabs", "p-kwt", "length"]]
     
     df = df.rename(columns={
-    "meandiffabs": "delta_M",
+    "meandiffabs": "delta",
     "p-kwt": "p_value", 
-    "length": "nb_CpGs"
+    "length": "numC"
 })
 
     # Save as a BED file
